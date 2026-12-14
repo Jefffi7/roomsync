@@ -73,7 +73,7 @@ export default function App() {
       <main className="relative h-[52vh] shrink-0 lg:h-auto lg:flex-1 w-full overflow-hidden">
         <CelebrationToast toast={game.toast} onDismiss={game.dismissToast} />
 
-        <Suspense fallback={<div className="h-full grid place-items-center"><div className="orb w-16 h-16" /></div>}>
+        <Suspense fallback={<div className="h-full grid place-items-center"><img src="/logo.png" alt="" className="w-20 h-20 logo-glow logo-pulse" /></div>}>
           <World3D scan={game.scan} chores={game.chores} selectedId={focusedObjectId} onSelect={setFocusedObjectId} />
         </Suspense>
 
@@ -81,7 +81,7 @@ export default function App() {
         <div className="pointer-events-none absolute top-3 left-3 right-3 z-10" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
           <div className="pointer-events-auto glass !rounded-full pl-2 pr-1.5 py-1.5 flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 pl-1">
-              <span className="orb w-7 h-7 !shadow-none" />
+              <img src="/logo.png" alt="" className="w-8 h-8" />
               <span className="font-display text-xl">RoomSync</span>
             </span>
             <span className="flex items-center gap-1.5">

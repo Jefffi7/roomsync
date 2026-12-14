@@ -124,7 +124,7 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, onSc
                 <RefreshCw className="w-8 h-8 mx-auto animate-spin text-muted" />
               ) : (
                 <>
-                  <div className="orb w-24 h-24 mx-auto" />
+                  <img src="/logo.png" alt="" className="w-24 h-24 mx-auto logo-glow opacity-80" />
                   <p className="text-sm text-muted">Camera off · use a photo</p>
                 </>
               )}

@@ -35,7 +35,7 @@ export function WelcomeScreen({ user, hasRoom, pendingCount, onEnter, onSetUsern
       {/* glass pill header */}
       <header className="relative z-10 mx-3 sm:mx-6 mt-3 sm:mt-5 glass !rounded-full pl-3 pr-2 py-2 flex items-center justify-between">
         <span className="inline-flex items-center gap-2.5">
-          <span className="orb w-8 h-8 !shadow-none" />
+          <img src="/logo.png" alt="" className="w-9 h-9" />
           <span className="font-display text-2xl">RoomSync</span>
         </span>
         {user && (
@@ -82,7 +82,7 @@ export function WelcomeScreen({ user, hasRoom, pendingCount, onEnter, onSetUsern
         </form>
 
         <div className="order-1 lg:order-2 flex items-center justify-center py-2">
-          <div className="orb w-44 h-44 sm:w-72 sm:h-72" aria-hidden="true" />
+          <img src="/logo.png" alt="RoomSync logo" className="w-48 h-48 sm:w-80 sm:h-80 logo-hero" />
         </div>
       </main>
     </div>

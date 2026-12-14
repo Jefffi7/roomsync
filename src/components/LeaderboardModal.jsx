@@ -53,7 +53,7 @@ export function LeaderboardModal({ isOpen, onClose, user, onBoard }) {
         </div>
 
         {error && <p className="relative mt-6 text-sm text-pop">{error}</p>}
-        {!rows && !error && <div className="relative mt-10 flex justify-center"><div className="orb w-14 h-14" /></div>}
+        {!rows && !error && <div className="relative mt-10 flex justify-center"><img src="/logo.png" alt="" className="w-16 h-16 logo-glow logo-pulse" /></div>}
 
         {/* Podium */}
         {top.length > 0 && (

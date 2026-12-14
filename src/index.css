@@ -190,3 +190,15 @@ h1, h2, .font-display {
   50% { transform: translateY(-6px); }
 }
 .animate-float-slow { animation: float-slow 4s ease-in-out infinite; }
+
+/* gold logo: soft halo + gentle breathing on hero use */
+.logo-glow { filter: drop-shadow(0 0 24px rgba(214, 182, 108, 0.35)); }
+.logo-hero {
+  filter: drop-shadow(0 0 40px rgba(214, 182, 108, 0.35)) drop-shadow(0 0 120px rgba(139, 123, 255, 0.25));
+  animation: logo-breathe 5s ease-in-out infinite;
+}
+@keyframes logo-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.logo-pulse { animation: logo-breathe 1.2s ease-in-out infinite; }

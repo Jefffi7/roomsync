@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Lock, LogOut, RefreshCw, Trash2, Pencil, Check, X, Users, ScanLine, ListChecks, Star, Sparkles, Activity, ShieldCheck } from 'lucide-react';
+import { LogOut, RefreshCw, Trash2, Pencil, Check, X, Users, ScanLine, ListChecks, Star, Sparkles, Activity, ShieldCheck } from 'lucide-react';
 import { adminAction, adminData, adminLogin } from '../lib/api';
 import { rankFor } from '../lib/ranks';
 
@@ -39,7 +39,7 @@ function Login({ onToken }) {
       <form onSubmit={submit} className="card !rounded-xl !shadow-hard-lg w-full max-w-sm p-6 space-y-4 animate-pop-in">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-lg border border-line bg-sun grid place-items-center">
-            <Lock className="w-5 h-5" />
+            <img src="/logo.png" alt="" className="w-7 h-7" />
           </div>
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-wider">RoomSync</p>
