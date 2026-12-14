@@ -13,14 +13,15 @@
   --color-cobalt: #8b7bff;     /* violet */
   --color-lime: #fbff3e;       /* electric yellow */
   --color-sun: #1b1b1f;
-  --font-sans: 'Sora', system-ui, sans-serif;
-  --font-display: 'Sora', system-ui, sans-serif;
-  --font-mono: 'Sora', system-ui, sans-serif;
+  --font-sans: 'Cormorant Garamond', Georgia, serif;   /* elegant hairline serif for everyday text */
+  --font-display: 'Bebas Neue', Impact, sans-serif;     /* tall condensed caps for major text */
+  --font-mono: 'Bebas Neue', Impact, sans-serif;        /* scores and numbers */
   --shadow-hard: none;
   --shadow-hard-sm: none;
   --shadow-hard-lg: 0 40px 120px -40px rgba(139, 123, 255, 0.35);
 }
 
+html { font-size: 18px; }
 html, body, #root { height: 100%; }
 body {
   margin: 0;
@@ -32,8 +33,22 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2 { font-weight: 500 !important; letter-spacing: -0.035em; }
-.font-mono { font-variant-numeric: tabular-nums; }
+body { font-weight: 500; }
+
+/* major text: Bebas Neue (single weight, so never faux-bold it) */
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  font-weight: 400 !important;
+  letter-spacing: 0.02em;
+  line-height: 0.92;
+}
+.font-mono {
+  font-weight: 400 !important;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+/* buttons read best in the serif at a firmer weight */
+.btn, .pill-cta { font-weight: 700; letter-spacing: 0.01em; }
 
 .bg-lime { color: #000; }
 .bg-pop { color: #fff; }

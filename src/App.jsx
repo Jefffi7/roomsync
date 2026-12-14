@@ -82,7 +82,7 @@ export default function App() {
           <div className="pointer-events-auto glass !rounded-full pl-2 pr-1.5 py-1.5 flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 pl-1">
               <span className="orb w-7 h-7 !shadow-none" />
-              <span className="font-semibold tracking-tight">RoomSync</span>
+              <span className="font-display text-xl">RoomSync</span>
             </span>
             <span className="flex items-center gap-1.5">
               <button type="button" onClick={game.toggleMute} className="btn bg-card w-10 h-10" aria-label={game.muted ? 'Unmute sound effects' : 'Mute sound effects'}>

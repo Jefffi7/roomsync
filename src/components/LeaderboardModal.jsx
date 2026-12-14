@@ -34,7 +34,7 @@ export function LeaderboardModal({ isOpen, onClose, user, onBoard }) {
         <div className="glow-bg w-80 h-80 -top-24 -left-24 bg-[#ff31ab] !opacity-30" />
 
         <div className="relative flex items-center justify-between py-2">
-          <h2 id="leaderboard-title" className="text-4xl">Ranks</h2>
+          <h2 id="leaderboard-title" className="text-6xl">Ranks</h2>
           <button type="button" onClick={onClose} className="btn bg-card w-11 h-11" aria-label="Close leaderboard"><X className="w-5 h-5" /></button>
         </div>
 
@@ -43,7 +43,7 @@ export function LeaderboardModal({ isOpen, onClose, user, onBoard }) {
           <div className="flex items-end justify-between">
             <div>
               <p className="text-sm text-muted">{rank.emoji} {rank.name}</p>
-              <p className="text-6xl font-medium tracking-tight font-mono leading-none mt-1">{user.score || 0}</p>
+              <p className="text-7xl font-mono leading-none mt-1">{user.score || 0}</p>
             </div>
             {rank.next && <p className="text-sm text-muted text-right">{rank.next.min - (user.score || 0)} to {rank.next.emoji}</p>}
           </div>
@@ -70,7 +70,7 @@ export function LeaderboardModal({ isOpen, onClose, user, onBoard }) {
                     className={`mt-2 rounded-t-[22px] grid place-items-center font-mono ${place === 1 ? 'h-28 bg-lime text-black' : place === 2 ? 'h-20 bg-white/[0.1]' : 'h-14 bg-white/[0.06]'}`}
                   >
                     <span>
-                      <span className="block text-xl font-semibold">{r.score}</span>
+                      <span className="block text-3xl">{r.score}</span>
                       <span className="block text-xs opacity-60">#{place}</span>
                     </span>
                   </div>

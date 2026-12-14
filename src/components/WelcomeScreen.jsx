@@ -36,7 +36,7 @@ export function WelcomeScreen({ user, hasRoom, pendingCount, onEnter, onSetUsern
       <header className="relative z-10 mx-3 sm:mx-6 mt-3 sm:mt-5 glass !rounded-full pl-3 pr-2 py-2 flex items-center justify-between">
         <span className="inline-flex items-center gap-2.5">
           <span className="orb w-8 h-8 !shadow-none" />
-          <span className="text-lg font-semibold tracking-tight">RoomSync</span>
+          <span className="font-display text-2xl">RoomSync</span>
         </span>
         {user && (
           <span className="rounded-full bg-white text-black px-3.5 py-1.5 text-sm font-semibold font-mono">
@@ -47,14 +47,14 @@ export function WelcomeScreen({ user, hasRoom, pendingCount, onEnter, onSetUsern
 
       <main className="relative z-10 flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 py-8 grid lg:grid-cols-2 gap-10 items-center">
         <form onSubmit={handleStart} className="space-y-7 order-2 lg:order-1">
-          <h1 className="text-[3.2rem] leading-[0.95] sm:text-7xl">
+          <h1 className="text-[4.6rem] sm:text-8xl">
             Snap.
             <br />
             Clean.
             <br />
             <span className="text-lime">Rank up.</span>
           </h1>
-          <p className="text-lg text-muted max-w-sm">Your room becomes a 3D game. AI scores every clean-up.</p>
+          <p className="text-xl text-muted max-w-sm italic">Your room becomes a 3D game. AI scores every clean-up.</p>
 
           <div className="space-y-3 max-w-md">
             <input

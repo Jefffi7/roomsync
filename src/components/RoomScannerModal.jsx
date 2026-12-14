@@ -104,7 +104,7 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, onSc
         {/* Header */}
         <div className="relative flex items-center justify-between gap-3 py-2">
           <div className="min-w-0">
-            <h2 className="text-3xl truncate">{focusChore ? focusChore.title : 'Scan'}</h2>
+            <h2 className="text-5xl truncate">{focusChore ? focusChore.title : 'Scan'}</h2>
             {focusChore && <p className="text-sm text-muted">Do it, then snap it.</p>}
           </div>
           {canDismiss && (
@@ -184,7 +184,7 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, onSc
           <div className="relative space-y-6 pt-6">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="text-6xl font-medium tracking-tight text-lime font-mono leading-none">+{result.reward.points}</p>
+                <p className="text-7xl text-lime font-mono leading-none">+{result.reward.points}</p>
                 <p className="text-sm text-muted mt-2"><span className="capitalize">{scan.roomType}</span> · {scan.cleanliness}% clean</p>
               </div>
               <button type="button" onClick={() => { setFrozenUrl(null); setResult(null); }} className="btn bg-card px-4 py-2.5 text-sm">
@@ -212,7 +212,7 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, onSc
                 ))}
               </ul>
             )}
-            {pending.length === 0 && <p className="text-xl">Spotless <span className="text-lime">✦</span></p>}
+            {pending.length === 0 && <p className="font-display text-4xl">Spotless <span className="text-lime">✦</span></p>}
 
             <button type="button" onClick={onClose} className="pill-cta w-full">
               <span>See my 3D room</span>

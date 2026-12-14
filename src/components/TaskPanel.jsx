@@ -82,7 +82,7 @@ export function TaskPanel({ user, scan, chores, position, board, focusedObjectId
         {scan && (
           <div className="space-y-2.5">
             <div className="flex items-end justify-between">
-              <p className="text-6xl font-medium tracking-tight font-mono leading-none">
+              <p className="text-7xl font-mono leading-none">
                 {clean}<span className="text-2xl text-muted">%</span>
               </p>
               <button type="button" onClick={onOpenScanner} className="btn bg-card px-4 py-2 text-sm">
@@ -100,14 +100,14 @@ export function TaskPanel({ user, scan, chores, position, board, focusedObjectId
         {next ? (
           <div className="relative overflow-hidden rounded-[28px] p-5 bg-[radial-gradient(120%_120%_at_100%_0%,rgba(139,123,255,0.45),transparent_55%),radial-gradient(100%_100%_at_0%_100%,rgba(255,49,171,0.35),transparent_60%)] bg-card">
             <p className="text-sm text-lime font-mono">+{next.points} pts</p>
-            <p className="text-2xl font-medium tracking-tight mt-1 mb-4">{next.title}</p>
+            <p className="font-display text-4xl mt-1 mb-4">{next.title}</p>
             <button type="button" onClick={() => onVerifyChore(next)} className="pill-cta w-full">
               <span className="inline-flex items-center gap-2"><Camera className="w-5 h-5" /> Done? Snap it</span>
               <span className="arrow"><ArrowRight className="w-5 h-5" /></span>
             </button>
           </div>
         ) : scan ? (
-          <p className="text-2xl font-medium tracking-tight">All done <span className="text-lime">✦</span></p>
+          <p className="font-display text-4xl">All done <span className="text-lime">✦</span></p>
         ) : (
           <button type="button" onClick={onOpenScanner} className="pill-cta w-full">
             <span className="inline-flex items-center gap-2"><Camera className="w-5 h-5" /> Scan your room</span>
@@ -119,7 +119,7 @@ export function TaskPanel({ user, scan, chores, position, board, focusedObjectId
       {/* Tasks */}
       {(pending.length > 1 || done.length > 0) && (
         <section className="px-5 py-4">
-          <h2 className="text-sm text-muted mb-1">Tasks</h2>
+          <h2 className="text-2xl text-muted mb-1">Tasks</h2>
           <ul className="divide-y divide-line">
             {pending.slice(1).map((c) => {
               const Icon = CHORE_ICON[c.kind] || CircleDot;
@@ -159,7 +159,7 @@ export function TaskPanel({ user, scan, chores, position, board, focusedObjectId
       {board?.length > 0 && (
         <section className="px-5 py-4">
           <div className="flex items-center justify-between mb-1">
-            <h2 className="text-sm text-muted">Players</h2>
+            <h2 className="text-2xl text-muted">Players</h2>
             <button type="button" onClick={onOpenLeaderboard} className="text-sm text-muted hover:text-ink cursor-pointer">All →</button>
           </div>
           <ul>
