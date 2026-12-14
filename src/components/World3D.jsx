@@ -287,7 +287,7 @@ const SELF_MESS = new Set(['clothes', 'trash', 'paper', 'dishes', 'books', 'bott
 function Clutter({ r, seed }) {
   const bits = [0, 1, 2].map((i) => {
     const a = seed * 1.7 + i * 2.1;
-    return { x: Math.cos(a) * (r + 0.25), z: Math.sin(a) * (r + 0.25), rot: a, c: ['#ff4a2b', '#ffb21e', '#efe4d2'][i] };
+    return { x: Math.cos(a) * (r + 0.25), z: Math.sin(a) * (r + 0.25), rot: a, c: ['#ff31ab', '#fbff3e', '#ffffff'][i] };
   });
   return bits.map((b, i) => (
     <Box key={i} args={[0.3, 0.05, 0.22]} position={[b.x, 0.03, b.z]} rotation={[0, b.rot, 0]} color={b.c} />
@@ -322,7 +322,7 @@ function Placed({ item, hasChore, selected, onSelect, index }) {
       {hasChore && !item.onWall && !item.onTop && (
         <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
           <ringGeometry args={[item.r * 0.9 + 0.15, item.r * 0.9 + 0.3, 40]} />
-          <meshBasicMaterial color="#ff4a2b" transparent opacity={0.75} />
+          <meshBasicMaterial color="#ff31ab" transparent opacity={0.75} />
         </mesh>
       )}
       {(hasChore || selected) && (
@@ -361,7 +361,7 @@ function Room({ palette }) {
       {/* chunky outline base, matches the UI's ink borders */}
       <mesh position={[0, -0.135, 0]}>
         <boxGeometry args={[ROOM_W + 0.2, 0.24, ROOM_D + 0.2]} />
-        <meshStandardMaterial color="#070505" />
+        <meshStandardMaterial color="#0b0b0d" />
       </mesh>
     </group>
   );
@@ -398,10 +398,11 @@ export function World3D({ scan, chores, selectedId, onSelect }) {
       onPointerMissed={() => onSelect(null)}
       className="touch-none"
     >
-      <color attach="background" args={['#110e0d']} />
-      <fog attach="fog" args={['#110e0d', 26, 48]} />
+      <color attach="background" args={['#000000']} />
+      <fog attach="fog" args={['#000000', 26, 48]} />
       <ambientLight intensity={0.6} color="#ffe9d1" />
-      <pointLight position={[-5, 4.5, -3]} intensity={18} distance={14} color="#ff4a2b" />
+      <pointLight position={[-5, 4.5, -3]} intensity={22} distance={14} color="#8b7bff" />
+      <pointLight position={[5, 3, 5]} intensity={10} distance={12} color="#ff31ab" />
       <directionalLight position={[6, 10, 6]} intensity={1.4} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} />
       <group position={[0, -0.6, 0]}>
         <Room palette={scan?.palette} />
@@ -415,7 +416,7 @@ export function World3D({ scan, chores, selectedId, onSelect }) {
             onSelect={onSelect}
           />
         ))}
-        {clean >= 75 && <Sparkles count={40} scale={[ROOM_W, 2.5, ROOM_D]} position={[0, 1.4, 0]} size={4} speed={0.4} color="#ffb21e" />}
+        {clean >= 75 && <Sparkles count={40} scale={[ROOM_W, 2.5, ROOM_D]} position={[0, 1.4, 0]} size={4} speed={0.4} color="#fbff3e" />}
         <ContactShadows position={[0, 0.01, 0]} opacity={0.45} scale={12} blur={2} far={3} />
       </group>
       <FitCamera />

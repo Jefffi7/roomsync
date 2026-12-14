@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Trophy, X, Crown, RefreshCw } from 'lucide-react';
+import { X } from 'lucide-react';
 import { fetchLeaderboard } from '../lib/api';
-import { RANKS, rankFor } from '../lib/ranks';
+import { rankFor } from '../lib/ranks';
 
 export function LeaderboardModal({ isOpen, onClose, user, onBoard }) {
   const [rows, setRows] = useState(null);
-  const [persistent, setPersistent] = useState(true);
   const [error, setError] = useState(null);
 
   async function load() {
@@ -13,7 +12,6 @@ export function LeaderboardModal({ isOpen, onClose, user, onBoard }) {
     try {
       const data = await fetchLeaderboard();
       setRows(data.leaderboard);
-      setPersistent(data.persistent);
       onBoard?.(data.leaderboard);
     } catch (err) {
       setError(err.message);
@@ -27,84 +25,78 @@ export function LeaderboardModal({ isOpen, onClose, user, onBoard }) {
 
   if (!isOpen) return null;
   const rank = rankFor(user.score || 0);
+  const top = rows?.slice(0, 3) || [];
+  const rest = rows?.slice(3) || [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="leaderboard-title">
-      <div className="w-full max-w-2xl card !rounded-[2rem] !shadow-hard-lg overflow-hidden my-auto">
-        <div className="bg-sun px-6 py-4 border-b border-line flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg border border-line bg-card flex items-center justify-center">
-              <Trophy className="w-5 h-5" />
-            </div>
+    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="leaderboard-title">
+      <div className="relative w-full max-w-xl mx-auto min-h-full px-5 pb-10" style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}>
+        <div className="glow-bg w-80 h-80 -top-24 -left-24 bg-[#ff31ab] !opacity-30" />
+
+        <div className="relative flex items-center justify-between py-2">
+          <h2 id="leaderboard-title" className="text-4xl">Ranks</h2>
+          <button type="button" onClick={onClose} className="btn bg-card w-11 h-11" aria-label="Close leaderboard"><X className="w-5 h-5" /></button>
+        </div>
+
+        {/* You */}
+        <div className="relative mt-6 space-y-3">
+          <div className="flex items-end justify-between">
             <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-wider">All players</p>
-              <h2 id="leaderboard-title" className="text-xl sm:text-2xl font-extrabold">Leaderboard</h2>
+              <p className="text-sm text-muted">{rank.emoji} {rank.name}</p>
+              <p className="text-6xl font-medium tracking-tight font-mono leading-none mt-1">{user.score || 0}</p>
             </div>
+            {rank.next && <p className="text-sm text-muted text-right">{rank.next.min - (user.score || 0)} to {rank.next.emoji}</p>}
           </div>
-          <div className="flex gap-2">
-            <button type="button" onClick={load} className="btn bg-card p-2" aria-label="Refresh"><RefreshCw className="w-4 h-4" /></button>
-            <button type="button" onClick={onClose} className="btn bg-card p-2" aria-label="Close leaderboard"><X className="w-5 h-5" /></button>
+          <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div className="h-full rounded-full bg-gradient-to-r from-[#8b7bff] via-[#4fc3ff] to-pop" style={{ width: `${Math.round(rank.progress * 100)}%` }} />
           </div>
         </div>
 
-        <div className="p-5 sm:p-6 space-y-5 max-h-[80vh] overflow-y-auto">
-          {/* Your rank card */}
-          <div className="rounded-lg border border-line bg-paper p-4 space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-lg border border-line bg-pop flex items-center justify-center text-lg font-extrabold">
-                {user.name.slice(0, 2).toUpperCase()}
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-extrabold truncate">{user.name}</p>
-                <p className="text-xs text-muted">{rank.emoji} {rank.name} · Level {rank.level}</p>
-              </div>
-              <p className="font-mono text-2xl font-extrabold">{user.score || 0}</p>
-            </div>
-            <div className="h-3 rounded-full border border-line bg-card overflow-hidden">
-              <div className="h-full bg-pop" style={{ width: `${Math.round(rank.progress * 100)}%` }} />
-            </div>
-            <p className="text-xs text-muted">{rank.next ? `${rank.next.min - (user.score || 0)} pts to ${rank.next.emoji} ${rank.next.name}` : 'Max rank reached!'}</p>
-          </div>
+        {error && <p className="relative mt-6 text-sm text-pop">{error}</p>}
+        {!rows && !error && <div className="relative mt-10 flex justify-center"><div className="orb w-14 h-14" /></div>}
 
-          {!persistent && (
-            <p className="text-xs rounded-md border-2 border-dashed border-line p-2.5 text-muted">
-              No database connected yet, so this board resets now and then. Add Upstash for Redis in Vercel to make it permanent.
-            </p>
-          )}
-          {error && <p className="text-sm font-bold text-pop">{error}</p>}
-          {!rows && !error && <p className="text-sm text-muted">Loading…</p>}
-          {rows?.length === 0 && <p className="text-sm text-muted">No players yet. Be the first!</p>}
-
-          <ol className="space-y-2">
-            {rows?.map((r, i) => {
+        {/* Podium */}
+        {top.length > 0 && (
+          <div className="relative mt-10 grid grid-cols-3 gap-3 items-end">
+            {[top[1], top[0], top[2]].map((r, i) => {
+              if (!r) return <span key={i} />;
+              const place = r === top[0] ? 1 : r === top[1] ? 2 : 3;
               const isMe = r.name === user.name;
-              const rr = rankFor(r.score);
               return (
-                <li key={r.name} className={`rounded-lg border border-line flex items-center gap-3 p-2.5 ${isMe ? 'bg-lime shadow-hard-sm' : 'bg-card'}`}>
-                  <span className={`w-9 h-9 grid place-items-center rounded-md border border-line font-mono font-extrabold ${i === 0 ? 'bg-sun' : 'bg-paper'}`}>
-                    {i === 0 ? <Crown className="w-4 h-4" /> : i + 1}
-                  </span>
-                  <span className="flex-1 min-w-0">
-                    <span className="block font-extrabold truncate">{r.name} {isMe && <span className="text-xs">(you)</span>}</span>
-                    <span className="block text-xs text-muted">{rr.emoji} {rr.name} · {r.choresDone} chores · {r.cleanliness}% clean</span>
-                  </span>
-                  <span className="font-mono font-extrabold text-lg">{r.score}</span>
+                <div key={r.name} className="text-center">
+                  <p className="text-3xl">{rankFor(r.score).emoji}</p>
+                  <p className={`mt-1 text-sm truncate ${isMe ? 'text-pop font-semibold' : ''}`}>{r.name}</p>
+                  <div
+                    className={`mt-2 rounded-t-[22px] grid place-items-center font-mono ${place === 1 ? 'h-28 bg-lime text-black' : place === 2 ? 'h-20 bg-white/[0.1]' : 'h-14 bg-white/[0.06]'}`}
+                  >
+                    <span>
+                      <span className="block text-xl font-semibold">{r.score}</span>
+                      <span className="block text-xs opacity-60">#{place}</span>
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Everyone else */}
+        {rest.length > 0 && (
+          <ol className="relative mt-6">
+            {rest.map((r, i) => {
+              const isMe = r.name === user.name;
+              return (
+                <li key={r.name} className="flex items-center gap-3 py-3 border-b border-line">
+                  <span className="w-7 text-sm text-muted font-mono">{i + 4}</span>
+                  <span className="text-lg">{rankFor(r.score).emoji}</span>
+                  <span className={`flex-1 min-w-0 truncate ${isMe ? 'text-pop font-semibold' : ''}`}>{r.name}</span>
+                  <span className="font-mono font-semibold">{r.score}</span>
                 </li>
               );
             })}
           </ol>
-
-          <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-wider mb-2">Rank tiers</p>
-            <div className="flex flex-wrap gap-1.5">
-              {RANKS.map((t) => (
-                <span key={t.name} className={`rounded-full border border-line px-2.5 py-0.5 text-[11px] font-bold ${t.name === rank.name ? 'bg-sun' : 'bg-card'}`}>
-                  {t.emoji} {t.name} · {t.min}+
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+        )}
+        {rows?.length === 0 && <p className="relative mt-10 text-center text-muted">No players yet</p>}
       </div>
     </div>
   );

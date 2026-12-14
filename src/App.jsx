@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { Hand, RotateCcw, Volume2, VolumeX, ScanLine, X } from 'lucide-react';
+import { Hand, Volume2, VolumeX, ScanLine, X } from 'lucide-react';
 import { useGame } from './useGame';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { TaskPanel } from './components/TaskPanel';
@@ -19,7 +19,7 @@ export default function App() {
   const [focusedObjectId, setFocusedObjectId] = useState(null);
   const [position, setPosition] = useState(null);
   const [board, setBoard] = useState(null);
-  const [boardPersistent, setBoardPersistent] = useState(true);
+  const [, setBoardPersistent] = useState(true);
 
   const userName = game.user?.name;
   const score = game.user?.score;
@@ -70,53 +70,45 @@ export default function App() {
   return (
     <div className="relative h-full w-full overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row">
       {/* 3D room viewport */}
-      <main className="relative h-[46vh] shrink-0 lg:h-auto lg:flex-1 w-full overflow-hidden">
+      <main className="relative h-[52vh] shrink-0 lg:h-auto lg:flex-1 w-full overflow-hidden">
         <CelebrationToast toast={game.toast} onDismiss={game.dismissToast} />
 
-        <Suspense fallback={<div className="h-full grid place-items-center text-muted font-bold">Loading 3D world…</div>}>
+        <Suspense fallback={<div className="h-full grid place-items-center"><div className="orb w-16 h-16" /></div>}>
           <World3D scan={game.scan} chores={game.chores} selectedId={focusedObjectId} onSelect={setFocusedObjectId} />
         </Suspense>
 
-        {/* Floating brand + controls */}
-        <div className="pointer-events-none absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
-          <div className="pointer-events-auto card !rounded-lg !shadow-hard-sm px-3.5 py-1.5 inline-flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full border border-line bg-lime" />
-            <span className="font-display text-lg tracking-tight">Room<span className="text-pop">Sync</span></span>
-          </div>
-          <div className="pointer-events-auto flex items-center gap-2">
-            <button type="button" onClick={() => openScanner()} className="btn bg-lime px-3 py-2 text-xs" title="Scan your room">
-              <ScanLine className="w-4 h-4" /> <span>Scan Room</span>
-            </button>
-            <button type="button" onClick={game.toggleMute} className="btn bg-card p-2" aria-label={game.muted ? 'Unmute sound effects' : 'Mute sound effects'}>
-              {game.muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            </button>
+        {/* Floating glass pill bar */}
+        <div className="pointer-events-none absolute top-3 left-3 right-3 z-10" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+          <div className="pointer-events-auto glass !rounded-full pl-2 pr-1.5 py-1.5 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 pl-1">
+              <span className="orb w-7 h-7 !shadow-none" />
+              <span className="font-semibold tracking-tight">RoomSync</span>
+            </span>
+            <span className="flex items-center gap-1.5">
+              <button type="button" onClick={game.toggleMute} className="btn bg-card w-10 h-10" aria-label={game.muted ? 'Unmute sound effects' : 'Mute sound effects'}>
+                {game.muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </button>
+              <button type="button" onClick={() => openScanner()} className="btn bg-pop h-10 px-4 text-sm" title="Scan your room">
+                <ScanLine className="w-4 h-4" /> Scan
+              </button>
+            </span>
           </div>
         </div>
 
         {/* Floating hint */}
-        <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-10 flex items-end justify-between gap-3">
+        <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-10 flex justify-center">
           {focusedChore ? (
-            <div className="pointer-events-auto card !rounded-lg !shadow-hard-sm !bg-ink text-paper px-3.5 py-2 text-xs font-bold inline-flex items-center gap-2">
-              <Hand className="w-4 h-4 text-lime shrink-0" />
-              <span>{focusedChore.title} · +{focusedChore.points} pts</span>
-              <button type="button" onClick={() => openScanner(focusedChore)} className="btn bg-lime text-ink px-2 py-1 text-[11px] ml-1">Verify</button>
+            <div className="pointer-events-auto glass !rounded-full pl-4 pr-1.5 py-1.5 text-sm inline-flex items-center gap-3 max-w-full">
+              <span className="truncate">{focusedChore.title}</span>
+              <button type="button" onClick={() => openScanner(focusedChore)} className="btn bg-pop px-3.5 py-2 text-xs shrink-0">
+                <Hand className="w-3.5 h-3.5" /> +{focusedChore.points}
+              </button>
             </div>
           ) : game.scan ? (
-            <div className="card !rounded-full !shadow-hard-sm px-3 py-1.5 text-[11px] font-bold">
-              {pending.length ? `${pending.length} chore${pending.length === 1 ? '' : 's'} glowing · tap one` : 'All synced ✨'} · {game.scan.cleanliness}% clean
+            <div className="glass !rounded-full px-4 py-2 text-xs text-muted">
+              {pending.length ? <><span className="text-lime">{pending.length}</span> glowing · tap one</> : 'All synced ✦'}
             </div>
-          ) : (
-            <span />
-          )}
-          {game.scan && (
-            <button
-              type="button"
-              onClick={() => { if (confirm('Start a new room? Your current chores will be cleared (your score stays).')) game.resetRoom(); }}
-              className="pointer-events-auto lg:hidden btn bg-card px-2.5 py-1.5 text-[11px]"
-            >
-              <RotateCcw className="w-3 h-3" /> New
-            </button>
-          )}
+          ) : null}
         </div>
       </main>
 
@@ -126,7 +118,6 @@ export default function App() {
         chores={game.chores}
         position={position}
         board={board}
-        boardPersistent={boardPersistent}
         focusedObjectId={focusedObjectId}
         onFocusObject={setFocusedObjectId}
         onOpenScanner={() => openScanner()}
@@ -141,8 +132,6 @@ export default function App() {
         canDismiss
         busy={game.busy}
         focusChore={verifyChore}
-        user={game.user}
-        onSetUsername={game.setUsername}
         onScan={game.scanPhoto}
         onClose={() => { setScannerOpen(false); setVerifyChore(null); }}
       />
@@ -151,8 +140,8 @@ export default function App() {
 
       {game.error && (
         <div className="fixed top-3 inset-x-3 z-[60] flex justify-center" style={{ top: 'max(0.75rem, env(safe-area-inset-top))' }}>
-          <div className="card !bg-pop max-w-md w-full p-3 flex items-start gap-2 animate-pop-in">
-            <p className="flex-1 text-sm font-bold">{game.error}</p>
+          <div className="bg-pop rounded-full max-w-md w-full pl-5 pr-3 py-3 flex items-center gap-2 animate-pop-in">
+            <p className="flex-1 text-sm">{game.error}</p>
             <button type="button" onClick={() => game.setError(null)} aria-label="Dismiss error"><X className="w-4 h-4" /></button>
           </div>
         </div>
