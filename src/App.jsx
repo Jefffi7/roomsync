@@ -6,6 +6,7 @@ import { TaskPanel } from './components/TaskPanel';
 import { CelebrationToast } from './components/CelebrationToast';
 import { RoomScannerModal } from './components/RoomScannerModal';
 import { LeaderboardModal } from './components/LeaderboardModal';
+import { CatLoader } from './components/CatLoader';
 import { fetchLeaderboard } from './lib/api';
 
 const World3D = lazy(() => import('./components/World3D').then((m) => ({ default: m.World3D })));
@@ -73,7 +74,7 @@ export default function App() {
       <main className="relative h-[52vh] shrink-0 lg:h-auto lg:flex-1 w-full overflow-hidden">
         <CelebrationToast toast={game.toast} onDismiss={game.dismissToast} />
 
-        <Suspense fallback={<div className="h-full grid place-items-center"><img src="/logo.png" alt="" className="w-20 h-20 logo-glow logo-pulse" /></div>}>
+        <Suspense fallback={<div className="h-full grid place-items-center"><CatLoader label="Tidying up…" compact /></div>}>
           <World3D scan={game.scan} chores={game.chores} selectedId={focusedObjectId} onSelect={setFocusedObjectId} />
         </Suspense>
 

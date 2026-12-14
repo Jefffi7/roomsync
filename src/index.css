@@ -202,3 +202,10 @@ h1, h2, .font-display {
   50% { transform: scale(1.04); }
 }
 .logo-pulse { animation: logo-breathe 1.2s ease-in-out infinite; }
+
+/* cleaning cat: wipes back and forth */
+@keyframes cat-wipe {
+  0%, 100% { transform: translateX(-7px) rotate(-2deg); }
+  50% { transform: translateX(7px) rotate(2deg); }
+}
+.cat-wipe { animation: cat-wipe 0.9s ease-in-out infinite; transform-origin: 50% 90%; }

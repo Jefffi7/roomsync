@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Camera, Upload, ScanLine, RefreshCw, X, SwitchCamera, Plus, Check, ArrowRight } from 'lucide-react';
 import { playScanSweep, playShutter } from '../lib/sound';
+import { CatLoader } from './CatLoader';
 
 /** Grabs the current video frame as a JPEG blob at full camera resolution. */
 function grabFrame(video) {
@@ -144,11 +145,8 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, onSc
           )}
 
           {busy && (
-            <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-              <div className="scan-line" />
-              <div className="relative glass !rounded-full px-5 py-2.5 text-sm flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 animate-spin" /> Reading your room…
-              </div>
+            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center">
+              <CatLoader label="Cleaning…" />
             </div>
           )}
         </div>
