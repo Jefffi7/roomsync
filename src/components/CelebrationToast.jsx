@@ -8,7 +8,7 @@ export function CelebrationToast({ toast, onDismiss }) {
     <div className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-md">
       <div
         key={toast.id}
-        className={`pointer-events-auto animate-pop-in card !rounded-2xl px-4 py-3 flex items-start gap-3 ${isCelebration ? '!bg-lime' : ''}`}
+        className={`pointer-events-auto animate-pop-in card !rounded-lg px-4 py-3 flex items-start gap-3 ${isCelebration ? '!bg-lime' : ''}`}
         role="status"
         aria-live="polite"
       >

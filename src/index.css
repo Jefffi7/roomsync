@@ -1,37 +1,62 @@
 @import "tailwindcss";
 @source not "../_legacy";
 
-/* "Sticker" theme: warm paper, black ink outlines, hard offset shadows, loud accents. */
+/* "Darkroom" theme: warm near-black, red safelight + amber film accents, hairlines, film grain.
+   Fonts: Gloock (display serif), Schibsted Grotesk (text), Martian Mono (numbers/labels). */
 @theme {
-  --color-paper: #f3eee3;
-  --color-card: #fffdf7;
-  --color-ink: #141414;
-  --color-muted: #6b665c;
-  --color-pop: #ff5b2e;
-  --color-cobalt: #3550ff;
-  --color-lime: #c6f432;
-  --color-sun: #ffd34d;
-  --font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --shadow-hard: 4px 4px 0 0 #141414;
-  --shadow-hard-sm: 2px 2px 0 0 #141414;
-  --shadow-hard-lg: 6px 6px 0 0 #141414;
+  --color-paper: #110e0d;      /* page / insets */
+  --color-card: #1c1715;       /* panels */
+  --color-ink: #efe4d2;        /* text, and solid "developer" buttons */
+  --color-line: rgba(239, 228, 210, 0.13);
+  --color-muted: #9b8e80;
+  --color-pop: #ff4a2b;        /* safelight red */
+  --color-cobalt: #6f8cff;
+  --color-lime: #ffb21e;       /* amber film / success highlight */
+  --color-sun: #2b1d16;        /* deep sepia header bars */
+  --font-sans: 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-display: 'Gloock', Georgia, serif;
+  --font-mono: 'Martian Mono', ui-monospace, monospace;
+  --shadow-hard: 0 18px 40px -22px rgba(0, 0, 0, 0.9);
+  --shadow-hard-sm: 0 6px 18px -10px rgba(0, 0, 0, 0.85);
+  --shadow-hard-lg: 0 30px 70px -28px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 74, 43, 0.08);
 }
 
 html, body, #root { height: 100%; }
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: var(--color-paper);
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255, 74, 43, 0.12), transparent 60%),
+    radial-gradient(90% 60% at 100% 110%, rgba(255, 178, 30, 0.06), transparent 60%),
+    var(--color-paper);
+  background-attachment: fixed;
   color: var(--color-ink);
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
 }
+/* film grain over everything */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2 { font-family: var(--font-display); font-weight: 400 !important; letter-spacing: -0.01em; }
+.font-mono { letter-spacing: -0.02em; }
+
+/* text on bright accents stays dark */
+.bg-lime, .bg-pop { color: #140f0c; }
+.bg-lime .text-muted, .bg-pop .text-muted { color: rgba(20, 15, 12, 0.7); }
 
 .card {
-  background: var(--color-card);
-  border: 2px solid var(--color-ink);
-  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%), var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
   box-shadow: var(--shadow-hard);
 }
 .btn {
@@ -39,15 +64,46 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 2px solid var(--color-ink);
-  border-radius: 14px;
-  font-weight: 800;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   box-shadow: var(--shadow-hard-sm);
-  transition: transform 0.08s, box-shadow 0.08s;
+  transition: transform 0.1s, filter 0.15s, box-shadow 0.15s;
   cursor: pointer;
 }
-.btn:active { transform: translate(2px, 2px); box-shadow: none; }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.bg-pop { box-shadow: 0 8px 24px -10px rgba(255, 74, 43, 0.7); }
+.btn.bg-lime { box-shadow: 0 8px 24px -10px rgba(255, 178, 30, 0.6); }
+
+/* 35mm film frame: sprocket holes top and bottom */
+.film-frame {
+  position: relative;
+  background: #070505;
+  padding: 18px 8px;
+  border-radius: 6px;
+}
+.film-frame::before, .film-frame::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, rgba(239, 228, 210, 0.55) 0 9px, transparent 9px 20px);
+  border-radius: 2px;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 20px);
+}
+.film-frame::before { top: 5px; }
+.film-frame::after { bottom: 5px; }
+.frame-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+}
 
 @keyframes pop-in {
   0% { opacity: 0; transform: translateY(16px) scale(0.96); }
@@ -64,7 +120,7 @@ body {
   left: 0;
   right: 0;
   height: 18%;
-  background: linear-gradient(to bottom, transparent, rgba(198, 244, 50, 0.65), transparent);
+  background: linear-gradient(to bottom, transparent, rgba(255, 74, 43, 0.55), transparent);
   animation: scan-sweep 1.6s ease-in-out infinite alternate;
 }
 
@@ -82,3 +138,10 @@ body {
   50% { transform: translateY(-6px); }
 }
 .animate-float-slow { animation: float-slow 4s ease-in-out infinite; }
+
+/* small all-caps section labels read better in mono than in the display serif */
+h1.uppercase, h2.uppercase, h3.uppercase {
+  font-family: var(--font-mono);
+  font-weight: 600 !important;
+  letter-spacing: 0.14em;
+}

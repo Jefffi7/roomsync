@@ -111,11 +111,11 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, user
   const pending = result?.chores.filter((c) => c.status === 'pending') || [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-ink/50 overflow-y-auto" role="dialog" aria-modal="true">
-      <div className="w-full max-w-5xl max-h-[95dvh] flex flex-col card !rounded-[1.5rem] !shadow-hard-lg overflow-hidden my-auto">
-        <div className="bg-sun px-5 sm:px-6 py-3.5 border-b-2 border-ink flex items-center justify-between gap-3 shrink-0">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-black/50 overflow-y-auto" role="dialog" aria-modal="true">
+      <div className="w-full max-w-5xl max-h-[95dvh] flex flex-col card !rounded-xl !shadow-hard-lg overflow-hidden my-auto">
+        <div className="bg-sun px-5 sm:px-6 py-3.5 border-b border-line flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl border-2 border-ink bg-card flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-md border border-line bg-card flex items-center justify-center shrink-0">
               <Cpu className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -136,15 +136,16 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, user
           {/* Camera column */}
           <div className="lg:col-span-6 space-y-3">
             {focusChore && (
-              <p className="text-sm rounded-xl border-2 border-ink bg-paper px-3 py-2">
+              <p className="text-sm rounded-md border border-line bg-paper px-3 py-2">
                 Do it for real: <strong>{focusChore.detail || focusChore.title}</strong> Then snap the area. The AI checks the new photo.
               </p>
             )}
-            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-ink border-2 border-ink flex items-center justify-center">
+            <div className="film-frame">
+            <div className="relative aspect-[4/3] w-full rounded-sm overflow-hidden bg-black flex items-center justify-center">
               <video ref={videoRef} autoPlay playsInline muted className={`w-full h-full object-cover ${showVideo ? '' : 'hidden'}`} />
               {frozenUrl && <img src={frozenUrl} alt="Your photo" className="w-full h-full object-cover" />}
               {!showVideo && !frozenUrl && (
-                <div className="text-center p-5 space-y-2 text-paper">
+                <div className="text-center p-5 space-y-2 text-ink">
                   {cameraStatus === 'initializing' ? (
                     <RefreshCw className="w-9 h-9 mx-auto animate-spin" />
                   ) : (
@@ -157,8 +158,8 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, user
                 </div>
               )}
 
-              <div className="pointer-events-none absolute inset-2.5 border-2 border-lime/70 rounded-xl">
-                <span className="absolute top-2 left-2 rounded-md bg-ink/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-lime font-mono">
+              <div className="pointer-events-none absolute inset-2.5 border border-lime/50 rounded-sm">
+                <span className="absolute top-2 left-2 rounded-md bg-black/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-lime font-mono">
                   {busy ? 'AI READING…' : showVideo ? 'LIVE · AI READY' : 'SCAN FRAME'}
                 </span>
               </div>
@@ -176,13 +177,14 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, user
               )}
 
               {busy && (
-                <div className="absolute inset-0 bg-ink/40 flex items-center justify-center">
+                <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
                   <div className="scan-line" />
-                  <div className="relative rounded-full border-2 border-ink bg-card px-4 py-2 text-xs font-extrabold flex items-center gap-2 font-mono">
+                  <div className="relative rounded-full border border-line bg-card px-4 py-2 text-xs font-extrabold flex items-center gap-2 font-mono">
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" /> AI detecting room & chores…
                   </div>
                 </div>
               )}
+            </div>
             </div>
 
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
@@ -210,7 +212,7 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, user
 
           {/* Results column */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-3.5">
-            <div className="rounded-2xl border-2 border-ink bg-paper p-3.5 space-y-3">
+            <div className="rounded-lg border border-line bg-paper p-3.5 space-y-3">
               <label className="block">
                 <span className="text-[11px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5" /> Your username (for your rank)
@@ -220,7 +222,7 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, user
                     value={nameDraft}
                     onChange={(e) => { setNameDraft(e.target.value); setNameMsg(null); }}
                     maxLength={20}
-                    className="flex-1 min-w-0 rounded-xl border-2 border-ink bg-card px-3.5 py-2.5 text-sm font-bold outline-none focus:shadow-hard-sm"
+                    className="flex-1 min-w-0 rounded-md border border-line bg-card px-3.5 py-2.5 text-sm font-bold outline-none focus:shadow-hard-sm"
                   />
                   {nameDraft.trim() !== user?.name && (
                     <button type="button" onClick={saveName} className="btn bg-ink text-paper px-3 text-sm">Save</button>
@@ -244,7 +246,7 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, user
                       <p className="text-[11px] font-bold text-muted">Colours from your photo</p>
                       <div className="flex gap-1.5">
                         {[scan.palette.wall, scan.palette.floor, scan.palette.accent].map((c, i) => (
-                          <span key={i} className="h-6 flex-1 rounded-lg border-2 border-ink" style={{ backgroundColor: c }} />
+                          <span key={i} className="h-6 flex-1 rounded-lg border border-line" style={{ backgroundColor: c }} />
                         ))}
                       </div>
                     </div>
@@ -253,13 +255,13 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, user
                         <span className="text-muted">Cleanliness</span>
                         <span className="font-mono">{scan.cleanliness}%</span>
                       </div>
-                      <div className="h-3 rounded-full border-2 border-ink bg-card overflow-hidden mt-1.5">
+                      <div className="h-3 rounded-full border border-line bg-card overflow-hidden mt-1.5">
                         <div className="h-full bg-lime" style={{ width: `${scan.cleanliness}%` }} />
                       </div>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border-2 border-ink bg-card px-3 py-2 flex items-center justify-between">
+                  <div className="rounded-md border border-line bg-card px-3 py-2 flex items-center justify-between">
                     <span className="text-sm font-extrabold">Points this scan</span>
                     <span className="font-mono text-xl font-extrabold text-pop">+{result.reward.points}</span>
                   </div>
@@ -282,7 +284,7 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, user
                     <div className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
                       {pending.length === 0 && <p className="text-sm">Nothing! The room looks spotless. 🎉</p>}
                       {pending.map((c) => (
-                        <div key={c.id} className="rounded-xl border-2 border-ink bg-card px-2.5 py-2 flex items-center justify-between gap-2 text-xs">
+                        <div key={c.id} className="rounded-md border border-line bg-card px-2.5 py-2 flex items-center justify-between gap-2 text-xs">
                           <div className="min-w-0">
                             <p className="font-extrabold truncate">
                               {result.newChores.some((n) => n.id === c.id) && <Plus className="inline w-3 h-3 text-pop mr-0.5" strokeWidth={3} />}
@@ -290,7 +292,7 @@ export function RoomScannerModal({ isOpen, onClose, canDismiss, focusChore, user
                             </p>
                             <p className="text-[11px] text-muted truncate">{c.detail}</p>
                           </div>
-                          <span className="shrink-0 rounded-full border-2 border-ink bg-pop px-2 py-0.5 text-[10px] font-extrabold font-mono">+{c.points}</span>
+                          <span className="shrink-0 rounded-full border border-line bg-pop px-2 py-0.5 text-[10px] font-extrabold font-mono">+{c.points}</span>
                         </div>
                       ))}
                     </div>

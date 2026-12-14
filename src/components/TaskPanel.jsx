@@ -43,7 +43,7 @@ function UsernameArea({ user, onSetUsername }) {
             value={draft}
             maxLength={20}
             onChange={(e) => setDraft(e.target.value)}
-            className="flex-1 min-w-0 rounded-lg border-2 border-ink bg-card px-2 py-1 text-sm font-bold outline-none"
+            className="flex-1 min-w-0 rounded-lg border border-line bg-card px-2 py-1 text-sm font-bold outline-none"
             aria-label="Username"
           />
           <button type="submit" className="btn bg-ink text-paper px-2 py-1 text-xs">Save</button>
@@ -69,17 +69,17 @@ export function TaskPanel({ user, scan, chores, position, board, boardPersistent
   const next = pending[0];
 
   return (
-    <aside className="w-full lg:w-[400px] xl:w-[420px] shrink-0 bg-paper border-t-2 lg:border-t-0 lg:border-l-2 border-ink flex flex-col lg:h-full lg:overflow-y-auto z-20" aria-label="Chores and ranks">
+    <aside className="w-full lg:w-[400px] xl:w-[420px] shrink-0 bg-paper border-t lg:border-t-0 lg:border-l border-line flex flex-col lg:h-full lg:overflow-y-auto z-20" aria-label="Chores and ranks">
       {/* Rank, score & username */}
-      <div className="px-4 sm:px-5 py-3 bg-sun border-b-2 border-ink flex items-center justify-between gap-2.5">
+      <div className="px-4 sm:px-5 py-3 bg-sun border-b border-line flex items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          <button type="button" onClick={onOpenLeaderboard} className="w-9 h-9 rounded-xl border-2 border-ink bg-card flex items-center justify-center text-xs font-extrabold font-mono shrink-0 cursor-pointer" title="Leaderboard">
+          <button type="button" onClick={onOpenLeaderboard} className="w-9 h-9 rounded-md border border-line bg-card flex items-center justify-center text-xs font-extrabold font-mono shrink-0 cursor-pointer" title="Leaderboard">
             {position ? `#${position}` : rank.emoji}
           </button>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 min-w-0">
               <UsernameArea key={user.name} user={user} onSetUsername={onSetUsername} />
-              <span className="shrink-0 rounded-full border-2 border-ink bg-card px-2 py-0 text-[10px] font-extrabold">{rank.emoji} {rank.name}</span>
+              <span className="shrink-0 rounded-full border border-line bg-card px-2 py-0 text-[10px] font-extrabold">{rank.emoji} {rank.name}</span>
             </div>
             <div className="flex items-center gap-2 mt-0.5 text-[11px] font-bold">
               <span className="font-mono">{user.score || 0} pts</span>
@@ -94,13 +94,13 @@ export function TaskPanel({ user, scan, chores, position, board, boardPersistent
       </div>
 
       {/* Mood + palette + next action */}
-      <div className="p-4 sm:p-5 border-b-2 border-ink space-y-3">
+      <div className="p-4 sm:p-5 border-b border-line space-y-3">
         <div className="flex items-center gap-3.5">
           <ProgressRing percentage={scan?.cleanliness ?? 0} size={58} />
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-extrabold uppercase tracking-wider">Room mood</span>
-              <span className="rounded-full border-2 border-ink bg-card px-2.5 py-0 text-xs font-extrabold">{mood.label}</span>
+              <span className="rounded-full border border-line bg-card px-2.5 py-0 text-xs font-extrabold">{mood.label}</span>
             </div>
             <p className="text-xs text-muted mt-1 leading-snug">
               {scan ? `${pending.length} chore${pending.length === 1 ? '' : 's'} left · ` : ''}{mood.text}
@@ -108,13 +108,13 @@ export function TaskPanel({ user, scan, chores, position, board, boardPersistent
           </div>
         </div>
 
-        <div className="rounded-xl border-2 border-ink bg-card px-3 py-2 flex items-center justify-between gap-2">
+        <div className="rounded-md border border-line bg-card px-3 py-2 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             {scan ? (
               <>
                 <div className="flex -space-x-1 shrink-0">
                   {[scan.palette.wall, scan.palette.floor, scan.palette.accent].map((c, i) => (
-                    <span key={i} className="w-4 h-4 rounded-full border-2 border-ink" style={{ backgroundColor: c }} />
+                    <span key={i} className="w-4 h-4 rounded-full border border-line" style={{ backgroundColor: c }} />
                   ))}
                 </div>
                 <span className="text-[11px] font-bold truncate capitalize">Twin matched · {scan.roomType}</span>
@@ -129,7 +129,7 @@ export function TaskPanel({ user, scan, chores, position, board, boardPersistent
         </div>
 
         {next ? (
-          <div className="rounded-2xl border-2 border-ink bg-ink text-paper p-3.5 shadow-hard-sm">
+          <div className="rounded-lg border border-line bg-ink text-paper p-3.5 shadow-hard-sm">
             <div className="flex items-center justify-between gap-2 mb-1">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-lime">Next best action</span>
               <span className="text-[11px] font-bold font-mono">+{next.points} pts</span>
@@ -141,7 +141,7 @@ export function TaskPanel({ user, scan, chores, position, board, boardPersistent
             </button>
           </div>
         ) : scan ? (
-          <div className="rounded-2xl border-2 border-ink bg-lime p-3.5">
+          <div className="rounded-lg border border-line bg-lime p-3.5">
             <p className="text-sm font-extrabold">Your space is in sync!</p>
             <p className="text-xs">No chores left. Scan again whenever things pile up.</p>
           </div>
@@ -167,10 +167,10 @@ export function TaskPanel({ user, scan, chores, position, board, boardPersistent
             <div
               key={c.id}
               onClick={() => onFocusObject(c.objectId || null)}
-              className={`rounded-2xl border-2 border-ink p-3.5 cursor-pointer transition-colors ${focused ? 'bg-sun shadow-hard-sm' : 'bg-card'}`}
+              className={`rounded-lg border border-line p-3.5 cursor-pointer transition-colors ${focused ? 'bg-sun shadow-hard-sm' : 'bg-card'}`}
             >
               <div className="flex items-start gap-3">
-                <div className="mt-0.5 w-9 h-9 rounded-xl border-2 border-ink bg-pop flex items-center justify-center shrink-0">
+                <div className="mt-0.5 w-9 h-9 rounded-md border border-line bg-pop flex items-center justify-center shrink-0">
                   <Icon className="w-4.5 h-4.5" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -195,8 +195,8 @@ export function TaskPanel({ user, scan, chores, position, board, boardPersistent
         })}
 
         {done.map((c) => (
-          <div key={c.id} className="rounded-2xl border-2 border-ink/40 bg-card/60 p-3 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl border-2 border-ink bg-lime flex items-center justify-center shrink-0">
+          <div key={c.id} className="rounded-lg border border-line bg-card/60 p-3 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-md border border-line bg-lime flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-4.5 h-4.5" />
             </div>
             <p className="flex-1 text-sm font-bold line-through text-muted truncate">{c.title}</p>
@@ -208,7 +208,7 @@ export function TaskPanel({ user, scan, chores, position, board, boardPersistent
       </div>
 
       {/* Other players */}
-      <div className="p-4 sm:p-5 border-t-2 border-ink space-y-2">
+      <div className="p-4 sm:p-5 border-t border-line space-y-2">
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5">
             <Users className="w-3.5 h-3.5" /> Players
@@ -221,8 +221,8 @@ export function TaskPanel({ user, scan, chores, position, board, boardPersistent
           const rr = rankFor(r.score);
           const isMe = r.name === user.name;
           return (
-            <div key={r.name} className={`rounded-xl border-2 border-ink flex items-center gap-2.5 px-2.5 py-2 ${isMe ? 'bg-lime' : 'bg-card'}`}>
-              <span className={`w-7 h-7 grid place-items-center rounded-lg border-2 border-ink text-xs font-extrabold font-mono shrink-0 ${i === 0 ? 'bg-sun' : 'bg-paper'}`}>
+            <div key={r.name} className={`rounded-md border border-line flex items-center gap-2.5 px-2.5 py-2 ${isMe ? 'bg-lime' : 'bg-card'}`}>
+              <span className={`w-7 h-7 grid place-items-center rounded-lg border border-line text-xs font-extrabold font-mono shrink-0 ${i === 0 ? 'bg-sun' : 'bg-paper'}`}>
                 {i === 0 ? <Crown className="w-3.5 h-3.5" /> : i + 1}
               </span>
               <span className="flex-1 min-w-0">
@@ -239,7 +239,7 @@ export function TaskPanel({ user, scan, chores, position, board, boardPersistent
       </div>
 
       {/* Footer */}
-      <div className="px-4 sm:px-5 py-3 border-t-2 border-ink bg-card flex items-center justify-between gap-3">
+      <div className="px-4 sm:px-5 py-3 border-t border-line bg-card flex items-center justify-between gap-3">
         <span className="text-[11px] text-muted">Tap objects in 3D · drag to look around</span>
         {scan && (
           <button type="button" onClick={onReset} className="btn bg-card px-3 py-1.5 text-xs shrink-0">

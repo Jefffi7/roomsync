@@ -32,12 +32,12 @@ export function WelcomeScreen({ user, hasRoom, pendingCount, onEnter, onSetUsern
       <div className="relative z-10 w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center card !rounded-[2rem] !shadow-hard-lg p-6 sm:p-11">
         <form onSubmit={handleStart} className="lg:col-span-7 space-y-5">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lime px-3 py-1 text-xs font-extrabold shadow-hard-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-line bg-lime px-3 py-1 text-xs font-extrabold shadow-hard-sm">
               <Sparkles className="w-3.5 h-3.5" />
               <span>AI scans your real room into 3D</span>
             </div>
             {user && (
-              <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 py-1 text-xs font-extrabold shadow-hard-sm">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-line bg-sun px-3 py-1 text-xs font-extrabold shadow-hard-sm">
                 <Trophy className="w-3.5 h-3.5" />
                 <span>{rank.emoji} {rank.name} · {user.score || 0} pts</span>
               </div>
@@ -62,9 +62,9 @@ export function WelcomeScreen({ user, hasRoom, pendingCount, onEnter, onSetUsern
               [Camera, '2. Clean & snap', 'Do a chore, then snap again. The AI checks the new photo.', 'bg-pop'],
               [Trophy, '3. Rank up', 'Earn AI-scored points and climb the board.', 'bg-sun'],
             ].map(([Icon, title, text, bg]) => (
-              <div key={title} className="rounded-2xl border-2 border-ink bg-paper p-3.5">
+              <div key={title} className="rounded-lg border border-line bg-paper p-3.5">
                 <p className="text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5">
-                  <span className={`grid place-items-center w-6 h-6 rounded-lg border-2 border-ink ${bg}`}>
+                  <span className={`grid place-items-center w-6 h-6 rounded-lg border border-line ${bg}`}>
                     <Icon className="w-3.5 h-3.5" />
                   </span>
                   {title}
@@ -88,7 +88,7 @@ export function WelcomeScreen({ user, hasRoom, pendingCount, onEnter, onSetUsern
                 maxLength={20}
                 autoComplete="off"
                 placeholder="e.g. tidy_tiger"
-                className="rounded-2xl border-2 border-ink bg-paper px-4 py-3.5 text-base font-bold placeholder:text-muted/60 outline-none focus:bg-white focus:shadow-hard-sm sm:w-56"
+                className="rounded-lg border border-line bg-paper px-4 py-3.5 text-base font-bold placeholder:text-muted/60 outline-none focus:bg-card focus:shadow-hard-sm sm:w-56"
               />
               <button type="submit" disabled={busy} className="btn bg-ink text-paper px-7 py-3.5 text-base min-h-[52px]">
                 <span>{busy ? 'Checking…' : hasRoom ? 'Return to your space' : 'Scan my space'}</span>
@@ -108,25 +108,32 @@ export function WelcomeScreen({ user, hasRoom, pendingCount, onEnter, onSetUsern
 
         {/* Isometric illustration card */}
         <div className="lg:col-span-5 hidden sm:flex items-center justify-center">
-          <div className="relative w-full max-w-xs aspect-square rounded-3xl border-2 border-ink bg-paper p-6 flex flex-col items-center justify-center shadow-hard">
+          <div className="film-frame relative w-full max-w-xs aspect-square flex flex-col items-center justify-center shadow-hard-lg"><div className="w-full h-full rounded-sm bg-[#0d0a09] p-5 flex flex-col items-center justify-center">
             <div className="w-full flex flex-col items-center animate-float-slow">
-              <svg viewBox="0 0 240 220" className="w-full h-auto" aria-hidden="true">
-                <polygon points="120,192 28,140 120,88 212,140" fill="#c9a77c" stroke="#141414" strokeWidth="3" />
-                <polygon points="28,140 28,62 120,12 120,88" fill="#fffdf7" stroke="#141414" strokeWidth="3" />
-                <polygon points="120,88 120,12 212,62 212,140" fill="#ece4d2" stroke="#141414" strokeWidth="3" />
-                <polygon points="148,46 188,68 188,104 148,82" fill="#bfe3ff" stroke="#141414" strokeWidth="3" />
-                <polygon points="52,132 96,107 128,125 84,150" fill="#3550ff" stroke="#141414" strokeWidth="2.5" />
-                <polygon points="52,132 84,150 84,162 52,144" fill="#141414" />
-                <polygon points="84,150 128,125 128,137 84,162" fill="#2a2a2a" />
-                <polygon points="86,113 101,105 114,112 99,120" fill="#fffdf7" />
-                <ellipse cx="176" cy="134" rx="10" ry="6" fill="#ff5b2e" stroke="#141414" strokeWidth="2" />
-                <path d="M176,130 C166,118 166,105 176,112 C186,105 186,118 176,130 Z" fill="#3f8f4a" stroke="#141414" strokeWidth="2" />
-                <circle cx="176" cy="107" r="4" fill="#ffd34d" />
+              <svg viewBox="0 0 240 220" className="w-full h-auto" aria-hidden="true" fill="none" strokeLinejoin="round">
+                <g stroke="#ffb21e" strokeWidth="1.4" opacity="0.95">
+                  <polygon points="120,192 28,140 120,88 212,140" fill="rgba(255,178,30,0.06)" />
+                  <polygon points="28,140 28,62 120,12 120,88" />
+                  <polygon points="120,88 120,12 212,62 212,140" />
+                  <polygon points="148,46 188,68 188,104 148,82" fill="rgba(255,178,30,0.12)" />
+                  <polygon points="52,132 96,107 128,125 84,150" />
+                  <polyline points="52,132 52,144 84,162 128,137 128,125" />
+                  <line x1="84" y1="150" x2="84" y2="162" />
+                </g>
+                <g stroke="#efe4d2" strokeWidth="1" opacity="0.35" strokeDasharray="3 4">
+                  <line x1="120" y1="88" x2="120" y2="192" />
+                  <line x1="28" y1="140" x2="212" y2="140" />
+                </g>
+                <circle cx="176" cy="124" r="13" stroke="#ff4a2b" strokeWidth="1.6" />
+                <circle cx="176" cy="124" r="4" fill="#ff4a2b" />
+                <text x="194" y="110" fill="#ff4a2b" fontSize="8" fontFamily="Martian Mono, monospace">TASK</text>
+                <text x="30" y="206" fill="#9b8e80" fontSize="7" fontFamily="Martian Mono, monospace" letterSpacing="2">RS-35 · FRAME 01</text>
               </svg>
             </div>
-            <div className="mt-2 flex items-center gap-2 rounded-full border-2 border-ink bg-card px-3.5 py-1.5 text-xs font-extrabold shadow-hard-sm">
+            <div className="mt-2 flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-xs font-extrabold shadow-hard-sm">
               <Sun className="w-3.5 h-3.5 text-pop" />
               <span>Real rooms · AI-checked points</span>
+            </div>
             </div>
           </div>
         </div>

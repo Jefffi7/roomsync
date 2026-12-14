@@ -79,9 +79,9 @@ export default function App() {
 
         {/* Floating brand + controls */}
         <div className="pointer-events-none absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
-          <div className="pointer-events-auto card !rounded-2xl !shadow-hard-sm px-3.5 py-1.5 inline-flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full border-2 border-ink bg-lime" />
-            <span className="text-base font-extrabold tracking-tight">Room<span className="text-pop">Sync</span></span>
+          <div className="pointer-events-auto card !rounded-lg !shadow-hard-sm px-3.5 py-1.5 inline-flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full border border-line bg-lime" />
+            <span className="font-display text-lg tracking-tight">Room<span className="text-pop">Sync</span></span>
           </div>
           <div className="pointer-events-auto flex items-center gap-2">
             <button type="button" onClick={() => openScanner()} className="btn bg-lime px-3 py-2 text-xs" title="Scan your room">
@@ -96,7 +96,7 @@ export default function App() {
         {/* Floating hint */}
         <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-10 flex items-end justify-between gap-3">
           {focusedChore ? (
-            <div className="pointer-events-auto card !rounded-2xl !shadow-hard-sm !bg-ink text-paper px-3.5 py-2 text-xs font-bold inline-flex items-center gap-2">
+            <div className="pointer-events-auto card !rounded-lg !shadow-hard-sm !bg-ink text-paper px-3.5 py-2 text-xs font-bold inline-flex items-center gap-2">
               <Hand className="w-4 h-4 text-lime shrink-0" />
               <span>{focusedChore.title} · +{focusedChore.points} pts</span>
               <button type="button" onClick={() => openScanner(focusedChore)} className="btn bg-lime text-ink px-2 py-1 text-[11px] ml-1">Verify</button>

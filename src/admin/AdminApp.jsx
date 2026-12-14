@@ -36,9 +36,9 @@ function Login({ onToken }) {
 
   return (
     <div className="min-h-full flex items-center justify-center p-5">
-      <form onSubmit={submit} className="card !rounded-[1.5rem] !shadow-hard-lg w-full max-w-sm p-6 space-y-4 animate-pop-in">
+      <form onSubmit={submit} className="card !rounded-xl !shadow-hard-lg w-full max-w-sm p-6 space-y-4 animate-pop-in">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl border-2 border-ink bg-sun grid place-items-center">
+          <div className="w-11 h-11 rounded-lg border border-line bg-sun grid place-items-center">
             <Lock className="w-5 h-5" />
           </div>
           <div>
@@ -54,7 +54,7 @@ function Login({ onToken }) {
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border-2 border-ink bg-paper px-3.5 py-3 text-base font-bold outline-none focus:bg-white focus:shadow-hard-sm"
+            className="mt-1.5 w-full rounded-md border border-line bg-paper px-3.5 py-3 text-base font-bold outline-none focus:bg-card focus:shadow-hard-sm"
           />
         </label>
         {error && <p className="text-sm font-bold text-pop">{error}</p>}
@@ -69,8 +69,8 @@ function Login({ onToken }) {
 
 function StatCard({ icon: Icon, label, value, bg }) {
   return (
-    <div className="card !rounded-2xl !shadow-hard-sm p-3.5 flex items-center gap-3">
-      <span className={`w-10 h-10 shrink-0 rounded-xl border-2 border-ink grid place-items-center ${bg}`}>
+    <div className="card !rounded-lg !shadow-hard-sm p-3.5 flex items-center gap-3">
+      <span className={`w-10 h-10 shrink-0 rounded-md border border-line grid place-items-center ${bg}`}>
         <Icon className="w-5 h-5" />
       </span>
       <div className="min-w-0">
@@ -106,7 +106,7 @@ function UserRow({ u, i, token, onChanged, onError }) {
   }
 
   return (
-    <tr className="border-t-2 border-ink/15">
+    <tr className="border-t border-line">
       <td className="py-2.5 pl-3 pr-2 font-mono font-extrabold">{i + 1}</td>
       <td className="py-2.5 px-2">
         <p className="font-extrabold">{u.name}</p>
@@ -120,7 +120,7 @@ function UserRow({ u, i, token, onChanged, onError }) {
               min="0"
               value={score}
               onChange={(e) => setScore(e.target.value)}
-              className="w-20 rounded-lg border-2 border-ink bg-card px-2 py-1 font-mono font-bold"
+              className="w-20 rounded-lg border border-line bg-card px-2 py-1 font-mono font-bold"
               aria-label={`Score for ${u.name}`}
             />
             <button type="button" onClick={saveScore} className="btn bg-lime p-1" aria-label="Save score"><Check className="w-4 h-4" /></button>
@@ -175,9 +175,9 @@ function Dashboard({ token, onLogout }) {
   return (
     <div className="min-h-full p-3 sm:p-6">
       <div className="max-w-6xl mx-auto space-y-5">
-        <header className="card !rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-sun">
+        <header className="card !rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-sun">
           <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-xl border-2 border-ink bg-card grid place-items-center"><ShieldCheck className="w-5 h-5" /></span>
+            <span className="w-10 h-10 rounded-md border border-line bg-card grid place-items-center"><ShieldCheck className="w-5 h-5" /></span>
             <div>
               <p className="text-[11px] font-extrabold uppercase tracking-wider">Room<span className="text-pop">Sync</span></p>
               <h1 className="text-xl sm:text-2xl font-extrabold leading-tight">Admin dashboard</h1>
@@ -208,14 +208,14 @@ function Dashboard({ token, onLogout }) {
               <StatCard icon={Sparkles} label="Avg cleanliness" value={`${data.stats.avgCleanliness}%`} bg="bg-lime" />
             </section>
 
-            <section className="card !rounded-2xl overflow-hidden">
-              <div className="px-4 py-3 border-b-2 border-ink flex flex-wrap items-center justify-between gap-2">
+            <section className="card !rounded-lg overflow-hidden">
+              <div className="px-4 py-3 border-b border-line flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-extrabold">Players ({data.users.length})</h2>
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search username…"
-                  className="rounded-xl border-2 border-ink bg-paper px-3 py-1.5 text-sm font-bold outline-none"
+                  className="rounded-md border border-line bg-paper px-3 py-1.5 text-sm font-bold outline-none"
                 />
               </div>
               <div className="overflow-x-auto">
@@ -244,11 +244,11 @@ function Dashboard({ token, onLogout }) {
               </div>
             </section>
 
-            <section className="card !rounded-2xl overflow-hidden">
-              <div className="px-4 py-3 border-b-2 border-ink">
+            <section className="card !rounded-lg overflow-hidden">
+              <div className="px-4 py-3 border-b border-line">
                 <h2 className="text-lg font-extrabold">Recent scans</h2>
               </div>
-              <ul className="divide-y-2 divide-ink/15">
+              <ul className="divide-y divide-line">
                 {data.scans.length === 0 && <li className="p-4 text-center text-muted">No scans yet.</li>}
                 {data.scans.slice(0, 50).map((s, i) => (
                   <li key={`${s.at}-${i}`} className="px-4 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
