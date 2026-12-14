@@ -1,0 +1,63 @@
+﻿@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --bg: #0B1220;
+    --panel: #121B2E;
+    --panel-2: #18233A;
+    --line: #26324A;
+    --mint: #3DD6A3;
+    --amber: #F6C35C;
+    --coral: #FF7A7A;
+    --text: #EAF2FF;
+    --muted: #9FB0CC;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 800px 400px at 10% -10%, rgba(61,214,163,0.12), transparent 60%),
+      radial-gradient(ellipse 600px 300px at 90% 10%, rgba(96,165,250,0.10), transparent 60%),
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: auto, auto, 32px 32px, 32px 32px;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .font-mono { font-family: var(--font-mono); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes toastPop {
+  0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(61,214,163,0); }
+  50% { box-shadow: 0 0 24px rgba(61,214,163,0.25); }
+}
+.animate-float-slow { animation: floatSlow 4s ease-in-out infinite; }
+.animate-toast-pop { animation: toastPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-scanline { animation: scanline 2.2s linear infinite; }
+.animate-glow-pulse { animation: glowPulse 2.4s ease-in-out infinite; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(159,176,204,0.28); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(159,176,204,0.45); }
